@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz - Page 2</title>
+</head>
+<body style="font-family: Arial; text-align:center; background:#1cc88a; color:white;">
+
+<h1>Quiz Game - Page 2</h1>
+
+<h3>3. Fill in the blank: The brain of the computer is ______.</h3>
+<input type="text" id="q3"><br><br>
+
+<h3>4. HTML stands for?</h3>
+<input type="radio" name="q4" value="1"> Hyper Text Markup Language<br>
+<input type="radio" name="q4" value="0"> High Text Machine Language<br>
+<input type="radio" name="q4" value="0"> Hyper Tool Multi Language<br><br>
+
+<button onclick="finishQuiz()">Finish Quiz ✅</button>
+
+<script>
+function finishQuiz() {
+    let score = parseInt(localStorage.getItem("score")) || 0;
+
+    // Q3
+    let q3 = document.getElementById("q3").value.trim().toLowerCase();
+    if (q3 === "cpu") score++;
+
+    // Q4
+    let q4 = document.querySelector('input[name="q4"]:checked');
+    if (q4) score += parseInt(q4.value);
+
+    localStorage.setItem("score", score);
+    window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

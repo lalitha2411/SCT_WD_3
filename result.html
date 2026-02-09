@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Result</title>
+</head>
+<body style="font-family: Arial; text-align:center; background:#f6c23e;">
+
+<h1>🎉 Quiz Result 🎉</h1>
+<h2 id="score"></h2>
+<h3 id="message"></h3>
+
+<script>
+let score = localStorage.getItem("score");
+document.getElementById("score").innerHTML = "Your Score: " + score + " / 4";
+
+if (score == 4)
+    document.getElementById("message").innerHTML = "🌟 Perfect Score!";
+else if (score >= 2)
+    document.getElementById("message").innerHTML = "👍 Good Job!";
+else
+    document.getElementById("message").innerHTML = "📚 Keep Practicing!";
+
+localStorage.clear();
+</script>
+
+</body>
+</html>
